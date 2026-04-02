@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>CHATBOT</title>
+    <style>
+        .body{
+            font-family: Arial;
+        }
+        .title{
+            font-size: 25px;
+        }
+        .button-login{
+            background-color: rgb(0,123,255);
+            padding: 15px 20px;
+            border: none;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+        .button-signup{
+            background-color: rgb(0,123,255);
+            padding: 15px 20px;
+            border: none;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .chat-input-email{
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-width: 1px;
+            font-size: 15px;
+        }
+        .chat-input-password{
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-width: 1px;
+            font-size: 15px;
+        }
+        .chat-input-container{
+            display: flex;
+            margin-bottom: 10px;
+        }
+        .button-show{
+            margin-left: 10px;
+            font-size: 15px;
+            
+        }
+
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <!-- <script src="https://unpkg.com/supersimpledev@3.2.1/external-library.js"></script> -->
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      
+
+      function App(){
+        const [isShowPassword, setIsShowPassword] = React.useState(false);
+        function showPassword(){
+            if(isShowPassword){
+                setIsShowPassword(false)
+            }
+            else {
+                setIsShowPassword(true)
+            }
+        }
+        return(
+            <>
+                <div>
+                    <p className ="title">Hello, Welcome to my website</p>
+                </div>
+                <div 
+                className = "chat-input-container"
+                >
+                    <input 
+                    placeholder= "Email" 
+                    className = "chat-input-email" 
+                    />
+                </div>
+                <div 
+                className = ".chat-input-container"
+                >
+                    <input 
+                    placeholder= "Password" 
+                    className = "chat-input-password" 
+                    type={isShowPassword ? 'text' : 'password'}
+                    />
+                    <button 
+                    className="button-show"
+                    onClick={showPassword}
+                    >
+                    Show
+                    </button>
+                </div>
+                <button className = "button-login">Login</button>
+                <button className = "button-signup">Sign Up</button>
+            </>
+        );
+        
+        
+      }
+      const container = document.querySelector('.js-container');
+
+      
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

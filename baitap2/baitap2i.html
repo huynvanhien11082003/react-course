@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>CHATBOT</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <!-- <script src="https://unpkg.com/supersimpledev@3.2.1/external-library.js"></script> -->
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const container = document.querySelector('.js-container');
+
+      function ProductDetails({name, price, discountPrice, imageSrc}){
+        return (
+          <>
+            <div>
+              {imageSrc === 'cotton' && (
+              <img src="../cotton-socks.png" width = '50'/>
+            )}
+            </div>
+            <div>
+              {imageSrc === 'plain-t-shirt' && (
+              <img src="../plain-t-shirt.png" width = '50' />
+            )}
+            </div>
+            <div>
+              {imageSrc === 'tennis-ball' && (
+              <img src="../tennis-balls.png" width = '50'/>
+            )}
+            </div>
+            
+            <p>{name}</p>
+
+            {discountPrice ? (
+              <>
+                <p><del>Price: ${price}</del></p>
+                <p>DiscountPrice: ${discountPrice}</p>
+              </>
+            ): (
+              <>
+                <p>Price: ${price}</p>
+              </>
+            )}
+            
+            <button>Add to Cart</button>
+          </>
+        );
+      }
+
+      function App(){
+        return (
+            <>
+            <p>Hello, Welcome to my website</p>
+            <ProductDetails 
+              name="Cotton Stocks" 
+              price="10.90"
+              discountPrice = "5.00"
+              imageSrc ="cotton" 
+            />
+            <ProductDetails 
+              name = "Tennis Balls" 
+              price = "6.00"
+              imageSrc = "tennis-ball"
+            />
+            <ProductDetails 
+              name = "Plaint T-Shirt" 
+              price = "7.99"
+              discountPrice = "6.50"
+              imageSrc = "plain-t-shirt"
+            />
+            </>
+        );
+      }
+
+      
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
